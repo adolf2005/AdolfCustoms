@@ -77,18 +77,53 @@
           </div>
           <div class="summary-usd-total" id="summaryTotalUsd">≈ $0.00 USD</div>
 
-          <a href="#" class="btn btn-primary summary-checkout" id="summaryCheckout" target="_blank">
-            Checkout on WhatsApp
-          </a>
+          <div class="summary-divider"></div>
+
+          <!-- Customer details for the WhatsApp order -->
+          <div class="order-details">
+            <h4>Your details (optional)</h4>
+            <input type="text" id="orderName" placeholder="Your name" autocomplete="name">
+            <input type="tel" id="orderPhone" placeholder="Your phone number" autocomplete="tel">
+            <input type="text" id="orderVehicle" placeholder="Vehicle make, model, year">
+            <select id="orderFulfilment">
+              <option value="Collection in Selebi Phikwe">Collection in Selebi Phikwe</option>
+              <option value="Delivery within Selebi Phikwe">Delivery within Selebi Phikwe</option>
+              <option value="Delivery outside Selebi Phikwe">Delivery outside Selebi Phikwe</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary summary-checkout" id="summaryCheckout">
+            Place Order on WhatsApp
+          </button>
+
+          <button class="summary-copy" id="copyOrder">
+            Copy order details
+          </button>
 
           <a href="products.html" class="summary-continue">← Continue shopping</a>
 
-          <p class="summary-note">Prices are in Botswana Pula (BWP). USD figures are approximate and for reference only. Final price confirmed on WhatsApp.</p>
+          <p class="summary-note">
+            Tapping “Place Order on WhatsApp” opens WhatsApp with your full order pre-filled.
+            Send the message to confirm. Prices are in Botswana Pula (BWP); USD figures are approximate.
+          </p>
         </aside>
 
       </div>
     </div>
   </section>
+
+  <!-- Order sent confirmation -->
+  <div class="order-modal" id="orderModal">
+    <div class="order-modal-box">
+      <h2>Order sent to WhatsApp</h2>
+      <p>If WhatsApp opened, press <strong>Send</strong> to confirm your order. If it didn't open, copy the order details and message us manually on <strong>77429103</strong>.</p>
+      <p class="order-ref" id="orderRef"></p>
+      <div class="order-modal-actions">
+        <a href="https://wa.me/26777429103" class="btn btn-primary" target="_blank">Open WhatsApp</a>
+        <button class="btn btn-outline" id="orderModalClose">Close</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="container">
