@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | AdolfCustoms — Selebi Phikwe</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">ADOLF<span>CUSTOMS</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Parts</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
+      </ul>
+      <a href="https://wa.me/26777429103" class="nav-cta" target="_blank">WhatsApp</a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="section-label">YOUR ORDER</p>
+      <h1>Shopping cart</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Empty state -->
+      <div class="cart-page-empty" id="cartPageEmpty" style="display:none;">
+        <h2>Your cart is empty</h2>
+        <p>Browse our parts and add what you need. We'll confirm availability on WhatsApp.</p>
+        <a href="products.html" class="btn btn-primary">Browse Parts</a>
+      </div>
+
+      <!-- Cart content -->
+      <div class="cart-page-grid" id="cartPageContent">
+
+        <div class="cart-page-items" id="cartPageItems">
+          <!-- filled by JS -->
+        </div>
+
+        <aside class="cart-summary">
+          <h3>Order Summary</h3>
+
+          <div class="summary-row">
+            <span>Items</span>
+            <span id="summaryItems">0</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal (BWP)</span>
+            <span class="summary-bwp" id="summaryBwp">P0.00</span>
+          </div>
+
+          <div class="summary-row summary-usd-row">
+            <span>Approx. USD</span>
+            <span id="summaryUsd">≈ $0.00 USD</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span class="summary-bwp" id="summaryTotalBwp">P0.00</span>
+          </div>
+          <div class="summary-usd-total" id="summaryTotalUsd">≈ $0.00 USD</div>
+
+          <a href="#" class="btn btn-primary summary-checkout" id="summaryCheckout" target="_blank">
+            Checkout on WhatsApp
+          </a>
+
+          <a href="products.html" class="summary-continue">← Continue shopping</a>
+
+          <p class="summary-note">Prices are in Botswana Pula (BWP). USD figures are approximate and for reference only. Final price confirmed on WhatsApp.</p>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">ADOLF<span>CUSTOMS</span></a>
+          <p class="footer-desc">Motor vehicle spare parts. Selebi Phikwe, Botswana.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Parts</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Selebi Phikwe, Botswana</li>
+            <li><a href="https://wa.me/26777429103" target="_blank">WhatsApp: 77429103</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 AdolfCustoms. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
