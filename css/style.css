@@ -8,8 +8,8 @@
   --grey: #888888;
   --grey-light: #b0b0b0;
   --white: #f5f5f5;
-  --accent: #e8ff00;
-  --accent-dim: #c4d900;
+  --accent: #1b2a4a;
+  --accent-dim: #243a63;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -111,7 +111,7 @@ ul { list-style: none; }
 
 .nav-cta {
   background: var(--accent);
-  color: var(--black);
+  color: var(--white);
   padding: 10px 22px;
   font-size: 0.8rem;
   font-weight: 700;
@@ -240,7 +240,7 @@ ul { list-style: none; }
 
 .btn-primary {
   background: var(--accent);
-  color: var(--black);
+  color: var(--white);
 }
 
 .btn-primary:hover {
@@ -295,7 +295,7 @@ ul { list-style: none; }
 /* ===== TICKER ===== */
 .ticker {
   background: var(--accent);
-  color: var(--black);
+  color: var(--white);
   padding: 14px 0;
   overflow: hidden;
   white-space: nowrap;
