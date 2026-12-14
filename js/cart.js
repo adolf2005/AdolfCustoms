@@ -1,7 +1,8 @@
-// ===== CART PAGE LOGIC =====
+// ===== CART PAGE + WHATSAPP ORDER =====
 (function () {
-  const BWP_TO_USD = 0.073; // keep in sync with main.js
+  const BWP_TO_USD = 0.073;              // keep in sync with main.js
   const STORAGE_KEY = 'adolfcustoms_cart_v1';
+  const WHATSAPP_NUMBER = '26777429103';
 
   const emptyEl = document.getElementById('cartPageEmpty');
   const contentEl = document.getElementById('cartPageContent');
@@ -12,6 +13,10 @@
   const summaryTotalBwp = document.getElementById('summaryTotalBwp');
   const summaryTotalUsd = document.getElementById('summaryTotalUsd');
   const summaryCheckout = document.getElementById('summaryCheckout');
+  const copyOrderBtn = document.getElementById('copyOrder');
+  const orderModal = document.getElementById('orderModal');
+  const orderModalClose = document.getElementById('orderModalClose');
+  const orderRefEl = document.getElementById('orderRef');
 
   if (!itemsEl) return; // not on cart page
 
@@ -44,9 +49,7 @@
     const item = cart.find(i => i.id === id);
     if (!item) return;
     item.qty += delta;
-    if (item.qty <= 0) {
-      cart = cart.filter(i => i.id !== id);
-    }
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
     saveCart();
     render();
   }
@@ -57,15 +60,69 @@
     render();
   }
 
-  function clearCart() {
-    if (!confirm('Remove all items from your cart?')) return;
-    cart = [];
-    saveCart();
-    render();
+  function getOrderDetails() {
+    return {
+      name: (document.getElementById('orderName')?.value || '').trim(),
+      phone: (document.getElementById('orderPhone')?.value || '').trim(),
+      vehicle: (document.getElementById('orderVehicle')?.value || '').trim(),
+      fulfilment: document.getElementById('orderFulfilment')?.value || 'Collection in Selebi Phikwe'
+    };
+  }
+
+  function buildOrderMessage() {
+    const totalBwp = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    const details = getOrderDetails();
+
+    const lines = cart.map(
+      i => `• ${i.qty} × ${i.name} — ${formatBwp(i.price * i.qty)}`
+    ).join('\n');
+
+    const ref = 'AC-' + Date.now().toString().slice(-6);
+
+    let msg = `*NEW ORDER — AdolfCustoms*\n`;
+    msg += `Order ref: ${ref}\n\n`;
+    msg += `*Items (${totalQty}):*\n${lines}\n\n`;
+    msg += `*Total: ${formatBwp(totalBwp)}* (${formatUsd(totalBwp)})\n\n`;
+
+    msg += `*Customer details:*\n`;
+    msg += `Name: ${details.name || '—'}\n`;
+    msg += `Phone: ${details.phone || '—'}\n`;
+    msg += `Vehicle: ${details.vehicle || '—'}\n`;
+    msg += `Fulfilment: ${details.fulfilment}\n\n`;
+    msg += `Please confirm availability and total.`;
+
+    return { msg, ref };
+  }
+
+  function openWhatsAppOrder() {
+    if (cart.length === 0) return;
+    const { msg, ref } = buildOrderMessage();
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+    // Open WhatsApp in a new tab
+    window.open(url, '_blank', 'noopener');
+
+    // Show confirmation modal
+    if (orderRefEl) orderRefEl.textContent = `Order reference: ${ref}`;
+    if (orderModal) orderModal.classList.add('open');
+  }
+
+  async function copyOrderToClipboard() {
+    if (cart.length === 0) return;
+    const { msg } = buildOrderMessage();
+    try {
+      await navigator.clipboard.writeText(msg);
+      const original = copyOrderBtn.textContent;
+      copyOrderBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyOrderBtn.textContent = original; }, 1600);
+    } catch (e) {
+      // Fallback: select text via prompt
+      window.prompt('Copy your order details:', msg);
+    }
   }
 
   function render() {
-    // Empty state
     if (cart.length === 0) {
       emptyEl.style.display = 'block';
       contentEl.style.display = 'none';
@@ -74,7 +131,6 @@
     emptyEl.style.display = 'none';
     contentEl.style.display = 'grid';
 
-    // Items
     itemsEl.innerHTML = cart.map(item => {
       const lineBwp = item.price * item.qty;
       return `
@@ -97,7 +153,6 @@
       `;
     }).join('');
 
-    // Wire buttons
     itemsEl.querySelectorAll('[data-action]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.id;
@@ -108,7 +163,6 @@
       });
     });
 
-    // Totals
     const totalQty = cart.reduce((s, i) => s + i.qty, 0);
     const totalBwp = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
@@ -117,22 +171,21 @@
     summaryUsd.textContent = formatUsd(totalBwp);
     summaryTotalBwp.textContent = formatBwp(totalBwp);
     summaryTotalUsd.textContent = formatUsd(totalBwp);
+  }
 
-    // WhatsApp checkout link
-    const lines = cart.map(i => `${i.qty} × ${i.name} — ${formatBwp(i.price * i.qty)}`).join('\n');
-    const message =
-`Hi AdolfCustoms, I'd like to order:
+  // Wire order buttons
+  if (summaryCheckout) summaryCheckout.addEventListener('click', openWhatsAppOrder);
+  if (copyOrderBtn) copyOrderBtn.addEventListener('click', copyOrderToClipboard);
 
-${lines}
-
-Total: ${formatBwp(totalBwp)} (${formatUsd(totalBwp)})
-
-Please confirm availability and collection/delivery.`;
-    summaryCheckout.href = `https://wa.me/26777429103?text=${encodeURIComponent(message)}`;
+  // Modal close
+  if (orderModalClose) {
+    orderModalClose.addEventListener('click', () => orderModal.classList.remove('open'));
+  }
+  if (orderModal) {
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) orderModal.classList.remove('open');
+    });
   }
 
   render();
-
-  // Optional: expose clearCart for a future button
-  window.adolfClearCart = clearCart;
 })();
