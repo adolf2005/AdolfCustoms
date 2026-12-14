@@ -20,6 +20,9 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <a href="https://wa.me/26777429103" class="nav-cta" target="_blank">WhatsApp</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
       <div class="hamburger" id="hamburger">
         <span></span><span></span><span></span>
       </div>
@@ -35,62 +38,100 @@
 
   <section class="section">
     <div class="container">
-      <p class="products-note reveal">Don't see what you need? WhatsApp us with your vehicle details — we source parts on request.</p>
+      <p class="products-note reveal">Don't see what you need? WhatsApp us with your vehicle details — we source parts on request. Prices are in BWP with an approximate USD conversion.</p>
 
       <div class="products-grid">
-        <div class="product-card reveal">
+
+        <!-- 1. BRAKING -->
+        <div class="product-card reveal" data-id="braking" data-name="Braking System" data-price="450">
           <img src="https://media.istockphoto.com/id/2231940387/photo/car-service-car-maintenance-and-repair.jpg?s=612x612&w=0&k=20&c=kM4jCsLDSZPH5deXUdDB9p9_1tm1aoShEevst-rEVH4=" alt="Brake pads and discs" loading="lazy">
           <div class="product-info">
             <h3>Braking System</h3>
             <p>Brake pads, discs, calipers, brake fluid, master cylinders.</p>
+            <div class="price-row">
+              <span class="price-bwp">P450.00</span>
+              <span class="price-usd">≈ $33.00 USD</span>
+            </div>
+            <button class="add-to-cart" data-id="braking">Add to Cart</button>
             <a href="https://wa.me/26777429103?text=Hi%2C%20I%20need%20braking%20parts" class="product-link" target="_blank">Enquire →</a>
           </div>
         </div>
 
-        <div class="product-card reveal">
+        <!-- 2. ENGINE SERVICE -->
+        <div class="product-card reveal" data-id="engine-service" data-name="Engine Service" data-price="320">
           <img src="https://images.pexels.com/photos/4489732/pexels-photo-4489732.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Engine filters and belts" loading="lazy">
           <div class="product-info">
             <h3>Engine Service</h3>
             <p>Oil filters, air filters, fuel filters, belts, hoses, gaskets.</p>
+            <div class="price-row">
+              <span class="price-bwp">P320.00</span>
+              <span class="price-usd">≈ $23.50 USD</span>
+            </div>
+            <button class="add-to-cart" data-id="engine-service">Add to Cart</button>
             <a href="https://wa.me/26777429103?text=Hi%2C%20I%20need%20engine%20service%20parts" class="product-link" target="_blank">Enquire →</a>
           </div>
         </div>
 
-        <div class="product-card reveal">
+        <!-- 3. SUSPENSION -->
+        <div class="product-card reveal" data-id="suspension" data-name="Suspension & Steering" data-price="780">
           <img src="https://media.istockphoto.com/id/1270395078/photo/car-front-axle-sports-car-front-suspension-automotive-industry-components.jpg?s=612x612&w=0&k=20&c=oZf__kDr3qIwfkK1WFgWwEOaVx7ULP4fcLWtAFY160g=" alt="Shock absorbers and suspension" loading="lazy">
           <div class="product-info">
             <h3>Suspension & Steering</h3>
             <p>Shock absorbers, bushes, ball joints, tie rods, springs.</p>
+            <div class="price-row">
+              <span class="price-bwp">P780.00</span>
+              <span class="price-usd">≈ $57.00 USD</span>
+            </div>
+            <button class="add-to-cart" data-id="suspension">Add to Cart</button>
             <a href="https://wa.me/26777429103?text=Hi%2C%20I%20need%20suspension%20parts" class="product-link" target="_blank">Enquire →</a>
           </div>
         </div>
 
-        <div class="product-card reveal">
+        <!-- 4. ELECTRICAL -->
+        <div class="product-card reveal" data-id="electrical" data-name="Electrical" data-price="650">
           <img src="https://images.pexels.com/photos/5836535/pexels-photo-5836535.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Car battery and electrical parts" loading="lazy">
           <div class="product-info">
             <h3>Electrical</h3>
             <p>Batteries, alternators, starter motors, bulbs, fuses.</p>
+            <div class="price-row">
+              <span class="price-bwp">P650.00</span>
+              <span class="price-usd">≈ $47.50 USD</span>
+            </div>
+            <button class="add-to-cart" data-id="electrical">Add to Cart</button>
             <a href="https://wa.me/26777429103?text=Hi%2C%20I%20need%20electrical%20parts" class="product-link" target="_blank">Enquire →</a>
           </div>
         </div>
 
-        <div class="product-card reveal">
+        <!-- 5. ENGINE COMPONENTS -->
+        <div class="product-card reveal" data-id="engine-components" data-name="Engine Components" data-price="890">
           <img src="https://images.pexels.com/photos/3806288/pexels-photo-3806288.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Engine components" loading="lazy">
           <div class="product-info">
             <h3>Engine Components</h3>
             <p>Water pumps, timing kits, radiators, thermostats, sensors.</p>
+            <div class="price-row">
+              <span class="price-bwp">P890.00</span>
+              <span class="price-usd">≈ $65.00 USD</span>
+            </div>
+            <button class="add-to-cart" data-id="engine-components">Add to Cart</button>
             <a href="https://wa.me/26777429103?text=Hi%2C%20I%20need%20engine%20components" class="product-link" target="_blank">Enquire →</a>
           </div>
         </div>
 
-        <div class="product-card reveal">
+        <!-- 6. CLUTCH & TRANSMISSION -->
+        <div class="product-card reveal" data-id="clutch" data-name="Clutch & Transmission" data-price="1150">
           <img src="https://images.pexels.com/photos/4488960/pexels-photo-4488960.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Clutch and transmission parts" loading="lazy">
           <div class="product-info">
             <h3>Clutch & Transmission</h3>
             <p>Clutch kits, pressure plates, bearings, gearbox parts.</p>
+            <div class="price-row">
+              <span class="price-bwp">P1,150.00</span>
+              <span class="price-usd">≈ $84.00 USD</span>
+            </div>
+            <button class="add-to-cart" data-id="clutch">Add to Cart</button>
             <a href="https://wa.me/26777429103?text=Hi%2C%20I%20need%20clutch%20or%20transmission%20parts" class="product-link" target="_blank">Enquire →</a>
           </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -102,6 +143,31 @@
       <a href="https://wa.me/26777429103?text=Hi%20AdolfCustoms%2C%20I%20am%20looking%20for%20a%20specific%20part" class="btn btn-primary reveal" target="_blank">Request a Part</a>
     </div>
   </section>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="cart-total-bwp" id="cartTotalBwp">P0.00</span>
+      </div>
+      <div class="cart-total-usd" id="cartTotalUsd">≈ $0.00 USD</div>
+      <a href="#" class="btn btn-primary cart-checkout" id="cartCheckout" target="_blank">
+        Checkout on WhatsApp
+      </a>
+    </div>
+  </aside>
 
   <footer class="footer">
     <div class="container">
